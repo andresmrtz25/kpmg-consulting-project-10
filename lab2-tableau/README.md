@@ -2,17 +2,18 @@
 
 **KPMG Consulting Team 10 | IS 3060 | Fall 2026**  
 **Track E: Financial Analytics & Decision Support**  
-**Consulting milestone:** Financial Performance Analysis
+**Consulting milestone:** Financial Performance Analysis  
+**Original Canvas submission:** September 13, 2026, at 11:42 a.m.
 
 ## Objective
 
-Analyze Wasatch Outfitters Collective (WOC)'s capital investment performance to identify differences in return on investment (ROI), profitability, and maintenance costs across asset types and store locations. The analysis supports the design of a centralized Financial Information System that enables evidence-based capital allocation.
+Our objective was to analyze Wasatch Outfitters Collective (WOC)'s capital investment performance to identify differences in return on investment (ROI), profitability, and maintenance costs across asset types and store locations. The analysis supports the design of a centralized Financial Information System that enables evidence-based capital allocation.
 
 ## Data and methodology
 
-The analysis uses the course-provided `woc_track_e_finance.csv` dataset, containing 400 unique investment records dated January–December 2025 across Downtown SLC, Park City, and Sandy. The four asset categories are E-Bikes, Guided Tour Vans, High-End Skis, and Store Remodel.
+We used the course-provided `woc_track_e_finance.csv` dataset, containing 400 unique investment records dated January–December 2025 across Downtown SLC, Park City, and Sandy. The four asset categories are E-Bikes, Guided Tour Vans, High-End Skis, and Store Remodel.
 
-Tableau was used to visualize average ROI by asset type and location, initial cost versus net profit, and total year-to-date revenue versus maintenance costs. The three visualizations were consolidated into an executive dashboard.
+We used Tableau to visualize average ROI by asset type and location, initial cost versus net profit, and total year-to-date revenue versus maintenance costs. We consolidated the three visualizations into an executive dashboard.
 
 ## Dashboard
 
@@ -37,7 +38,7 @@ Tableau was used to visualize average ROI by asset type and location, initial co
 
 WOC should use standardized financial metrics and location-specific reporting when assessing capital investment requests. Historical performance can help managers identify promising investment categories and flag underperforming assets for further review. This is particularly relevant to WOC's planned fourth location, where historical patterns can inform, but not determine, future capital planning.
 
-The dashboard establishes the analytical foundation for the team's proposed Financial Information System and executive decision-support solution.
+The dashboard establishes the analytical foundation for our proposed Financial Information System and executive decision-support solution.
 
 ## Limitations
 
@@ -45,7 +46,8 @@ The dashboard establishes the analytical foundation for the team's proposed Fina
 - Average ROI is the arithmetic mean of individual asset ROI percentages, not a capital-weighted portfolio return.
 - Revenue and maintenance comparisons do not account for all operating costs or establish total store profitability.
 - The provided dataset does not contain a separate utilization field; the visualizations do not establish why returns differ by location.
+- The repository includes static dashboard and chart images. An interactive Tableau workbook or published dashboard link is not included in this folder.
 
-## Repository preparation
+## Repository documentation
 
-The four images preserve the original Tableau visual evidence supplied for the final submission. The explanatory documentation was prepared during final repository organization; the original lab completion date has not been independently verified. The numerical findings were checked against the course-provided CSV. The source CSV is not included in this public repository package pending confirmation that redistribution is permitted.
+We originally submitted Lab 2 through Canvas on September 13, 2026, at 11:42 a.m. We organized the original Tableau visualizations and added this documentation during final repository preparation. We verified the numerical findings against the course-provided CSV. The dataset is not included pending confirmation that public redistribution is permitted.
