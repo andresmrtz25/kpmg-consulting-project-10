@@ -2,7 +2,11 @@
 
 **December 4, 2026 · Supplemental WOC consulting prototype**
 
-We used ChatGPT to develop a functional proof of concept for our proposed Financial Information System. Our project context, original coursework, presentation rubric, and direction to proceed informed the development. The prompt-style entries below are retrospective reconstructions of the design brief, our requirements, and the actual development iterations, written in our consulting voice for clarity. They are not verbatim messages or a record of separate user submissions. ChatGPT proposed the detailed implementation, generated the code, and conducted automated testing; the observed results and corrections are documented separately from the reconstructed prompts.
+We used ChatGPT to develop a functional proof of concept for our proposed Financial Information System. The development process was informed by our collaborative efforts as a consulting team, original coursework, business requirements, presentation rubric, and feedback throughout the project.
+
+Given the collaborative nature of our engagement and the different inputs, discussions, and feedback that informed the development process, we consolidated these contributions into structured design prompts rather than reproducing individual conversations verbatim. The reconstructed prompts below provide a clearer and more cohesive representation of our requirements, design considerations, and iterative improvements. They are written retrospectively in our consulting voice and do not represent separate verbatim user submissions.
+
+ChatGPT supported the technical implementation, code generation, and automated testing. The actual development outcomes, identified defects, corrective actions, and testing results are documented separately to maintain transparency and traceability throughout our AI-assisted development process.
 
 ## Iteration 1 — Define the business problem and prototype scope
 
