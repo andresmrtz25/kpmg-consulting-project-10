@@ -46,7 +46,6 @@ The dashboard establishes the analytical foundation for our proposed Financial I
 - Average ROI is the arithmetic mean of individual asset ROI percentages, not a capital-weighted portfolio return.
 - Revenue and maintenance comparisons do not account for all operating costs or establish total store profitability.
 - The provided dataset does not contain a separate utilization field; the visualizations do not establish why returns differ by location.
-- The repository includes static dashboard and chart images. An interactive Tableau workbook or published dashboard link is not included in this folder.
 
 ## Repository documentation
 
