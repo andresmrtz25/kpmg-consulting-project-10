@@ -88,7 +88,7 @@ The original prototype classifies retail product images; it does not classify fi
 | [Model evidence](model-evidence/) | Original setup, training, export link and ten result screenshots |
 | [Outsourcing evidence](outsourcing-evidence/) | Original candidate search and two candidate screenshots |
 | [Dataset inventory](Dataset_Inventory.md) | Original archive counts, reconciliation gap and data-rights limitation |
-| [Decathlon](https://www.decathlon.com/) | Original product image source, per report |
+| [Decathlon](https://www.decathlon.com/) | Original product image source |
 | [Google Teachable Machine](https://teachablemachine.withgoogle.com/) | Original prototyping platform |
 | [Upwork](https://www.upwork.com/) | Original sourcing research platform |
 
