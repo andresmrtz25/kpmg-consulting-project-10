@@ -57,7 +57,7 @@ The application displays dollars rounded to whole dollars and retains full calcu
 | [Invalid input](screenshots/02-invalid-input.png) | Browser screenshot showing blocked zero-cost proposal. |
 | [Review workflow](screenshots/03-review-workflow.png) | Browser screenshot showing simulated return, approval and activity. |
 
-## Recorded demonstration plan (Slide 10)
+## Recorded demonstration plan
 
 1. Open the hosted page and identify it as a supplemental WOC prototype.
 2. Show the default Park City ski scenario and historical ROI context. Select pessimistic and compare NPV to the base case.
