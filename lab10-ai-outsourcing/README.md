@@ -94,4 +94,10 @@ The original prototype classifies retail product images; it does not classify fi
 
 ## Documentation and provenance
 
-The report and screenshots are preserved byte-for-byte from the original supplied materials, with descriptive filenames for navigation. The README and dataset inventory were prepared during final repository organization. The report is dated November 22, 2026; the original screenshot filenames are dated November 21, 2026. The original Canvas submission was November 21, 2026, at 8:54 p.m., as confirmed by the student. We retain the report’s printed date of November 22, 2026, as a separate document date. We have excluded the standalone product image dataset and macOS archive metadata. Original screenshots and report include third-party imagery and marketplace profile information; confirm authorization for public sharing or redact/replace as needed before uploading. This is an academic project, not an official Decathlon or KPMG implementation.
+We preserved our original report and screenshots without modification, using descriptive filenames to improve repository navigation. We prepared the README and dataset inventory during final repository organization to provide additional context and transparency.
+
+We originally submitted Lab 10 through Canvas on November 21, 2026, at 8:54 p.m. Our report is dated November 22, 2026, which we retain as a separate document date.
+
+We excluded standalone product images and unnecessary archive metadata to maintain an organized repository and respect intellectual property considerations. Our original report and screenshots contain third-party imagery and marketplace profile information, which remain subject to applicable permissions for public distribution.
+
+We developed this proof of concept and outsourcing analysis as part of our academic consulting engagement. It does not represent an official Decathlon or KPMG implementation.
