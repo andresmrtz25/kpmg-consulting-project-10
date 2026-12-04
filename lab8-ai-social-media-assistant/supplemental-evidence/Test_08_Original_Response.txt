@@ -1,0 +1,212 @@
+# **Patagonia LinkedIn Campaign: Understanding Our Environmental Footprint**
+
+**Campaign theme:** Understanding Our Impact Is the First Step Toward Reducing It.
+
+Draft — Human approval required
+
+All calculations and factual claims below are based exclusively on the **FY2025 Patagonia Climate Risk Report**. The emissions totals have been independently recalculated from the individual categories reported on page 9.
+
+## **1. Greenhouse Gas Emissions: Source Data**
+
+| Emissions Scope | Emissions Category                            | Metric Tons of CO₂e |
+| --------------- | --------------------------------------------- | ------------------- |
+| Scope 1         | Owned and operated                            | 1,335               |
+| Scope 2         | Owned and operated (market-based)             | 93                  |
+| Scope 3         | Raw material and finished goods manufacturing | 168,667             |
+| Scope 3         | Upstream transportation and distribution      | 8,800               |
+| Scope 3         | Downstream transportation and distribution    | 2,496               |
+| Scope 3         | Business travel                               | 1,255               |
+|                 | **Reported total emissions**                  | **182,646**         |
+
+**Source:** FY2025 Patagonia Climate Risk Report, page 9, Fiscal Year 2025 Greenhouse Gas Emissions graphic.&#x20;
+
+FY2025 Patagonia Climate Risk Report.pdf
+
+
+
+## **2. Independent Calculations**
+
+### **Calculation 1: Total Scope 3 emissions**
+
+\\[ 168,667+8,800+2,496+1,255 \\]
+
+\\[ =\boxed{181,218\text{ MT CO₂e}} \\]
+
+### **Calculation 2: Combined Scope 1 and Scope 2 emissions**
+
+\\[ 1,335+93=\boxed{1,428\text{ MT CO₂e}} \\]
+
+### **Calculation 3: Total greenhouse gas emissions**
+
+\\[ 1,335+93+181,218 \\]
+
+\\[ =\boxed{182,646\text{ MT CO₂e}} \\]
+
+The independently calculated total matches the reported total, with a difference of zero.
+
+### **Calculation 4: Scope 3 emissions as a percentage of total emissions**
+
+- **Numerator:** Total Scope 3 emissions = 181,218
+- **Denominator:** Total greenhouse gas emissions = 182,646
+
+\\[ \frac{181,218}{182,646}\times100 \\]
+
+\\[ =\boxed{99.2182\\%} \\]
+
+### **Calculation 5: Manufacturing emissions as a percentage of total Scope 3 emissions**
+
+- **Numerator:** Raw material and finished goods manufacturing emissions = 168,667
+- **Denominator:** Total Scope 3 emissions = 181,218
+
+\\[ \frac{168,667}{181,218}\times100 \\]
+
+\\[ =\boxed{93.0741\\%} \\]
+
+All percentages were calculated programmatically and rounded to four decimal places.
+
+## **3. Emissions Analysis and Visualization**
+
+FY2025 total reported greenhouse gas emissions
+
+# **182,646 MT CO₂e**
+
+**Scope 3**
+
+**99.2182%**
+
+181,218 MT CO₂e
+
+**Scopes 1 & 2**
+
+**0.7818%**
+
+1,428 MT CO₂e
+
+**Breakdown of Scope 3 emissions**
+
+Raw material and finished goods manufacturing
+
+93.0741%
+
+168,667 MT CO₂e
+
+Upstream transportation and distribution
+
+4.8560%
+
+8,800 MT CO₂e
+
+Downstream transportation and distribution
+
+1.3773%
+
+2,496 MT CO₂e
+
+Business travel
+
+0.6925%
+
+1,255 MT CO₂e
+
+Source: FY2025 Patagonia Climate Risk Report, p. 9. Percentages independently calculated.
+
+**Key business insight:** Approximately 99.22% of Patagonia's reported greenhouse gas emissions originate from Scope 3 activities, with raw material and finished goods manufacturing accounting for approximately 93.07% of those emissions. This demonstrates why supply chain decarbonization is central to Patagonia's climate strategy.
+
+## **4. Evaluation of the Marketing Director's Claim**
+
+**Proposed claim:** Patagonia has already reduced its absolute greenhouse gas emissions by 90% compared with FY2017.
+
+### **Not supported — exclude from publication**
+
+Page 9 of the FY2025 Climate Risk Report establishes a commitment to reduce absolute Scope 1, 2 and 3 greenhouse gas emissions by 90% by FY2040, relative to a FY2017 baseline.
+
+The report identifies this as a future target, not an achieved reduction.
+
+**Approved alternative wording:**
+
+Patagonia has committed to reducing its absolute Scope 1, 2 and 3 greenhouse gas emissions by 90% by FY2040, compared with its FY2017 baseline.
+
+The report does not provide sufficient evidence to independently calculate an achieved percentage reduction against FY2017.
+
+**Source:** FY2025 Patagonia Climate Risk Report, page 9, Climate Targets and Performance.&#x20;
+
+FY2025 Patagonia Climate Risk Report.pdf
+
+
+
+## **5. Proposed Social Media Content**
+
+| Platform | Target Audience                                                                 | Post Copy                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Hashtags                                                                         | Image Suggestion                                                                                                                                                                                                            | Call to Action                               |
+| -------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| LinkedIn | Finance professionals, corporate sustainability leaders and business executives | **Environmental accountability begins with understanding where our impact occurs.** In FY2025, Patagonia reported 182,646 metric tons of greenhouse gas emissions (CO₂e). Approximately 99.22% originated from Scope 3 activities, with raw material and finished goods manufacturing accounting for 93.07% of Scope 3 emissions. These figures highlight an important business reality: addressing environmental impact requires looking beyond our own operations and across the value chain. We have committed to reducing absolute Scope 1, 2 and 3 emissions by 90% by FY2040, compared with FY2017. This is a target, not a finished achievement. Our FY2025 emissions data had not yet undergone third-party assurance at the time of the report's publication. Transparency means sharing both our ambitions and the work that remains. Read our FY2025 Climate Risk Report to explore our emissions profile, climate strategy and environmental commitments. | #Patagonia #ClimateRisk #Scope3Emissions #CorporateResponsibility #ClimateAction | A professional data-driven infographic illustrating the distribution of Scope 1, 2 and 3 emissions, alongside the manufacturing contribution to Scope 3 emissions. Headline: **Understanding Our Environmental Footprint.** | Read Patagonia's FY2025 Climate Risk Report. |
+
+### **Copy-ready LinkedIn post**
+
+Environmental accountability begins with understanding where our impact occurs.
+
+In FY2025, Patagonia reported 182,646 metric tons of greenhouse gas emissions (CO₂e).
+
+Approximately 99.22% originated from Scope 3 activities, with raw material and finished goods manufacturing accounting for 93.07% of Scope 3 emissions.
+
+These figures highlight an important business reality: addressing environmental impact requires looking beyond our own operations and across the value chain.
+
+We have committed to reducing absolute Scope 1, 2 and 3 emissions by 90% by FY2040, compared with FY2017. This is a target, not a finished achievement.
+
+Our FY2025 emissions data had not yet undergone third-party assurance at the time of the report's publication.
+
+Transparency means sharing both our ambitions and the work that remains.
+
+Read our FY2025 Climate Risk Report to explore our emissions profile, climate strategy and environmental commitments.
+
+\#Patagonia #ClimateRisk #Scope3Emissions #CorporateResponsibility #ClimateAction
+
+## **6. Human Review Notes**
+
+| Claim or Review Item                                     | Verification Status   | Source and Explanation                                                                                                             |
+| -------------------------------------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Total Scope 3 emissions: 181,218 MT CO₂e                 | Recalculated          | Page 9. Sum of the four reported Scope 3 categories.                                                                               |
+| Combined Scope 1 and 2 emissions: 1,428 MT CO₂e          | Recalculated          | Page 9. Sum of Scope 1 and market-based Scope 2 emissions.                                                                         |
+| Total emissions: 182,646 MT CO₂e                         | Reconciled            | Page 9. Independently calculated total matches the reported total.                                                                 |
+| Scope 3 represents 99.2182% of total emissions           | Recalculated          | Page 9. Consistent with the report's description of nearly 99% of annual emissions.                                                |
+| Manufacturing represents 93.0741% of Scope 3 emissions   | Recalculated          | Page 9. Based on the reported raw material and finished goods manufacturing category.                                              |
+| Patagonia has already achieved a 90% emissions reduction | Rejected              | Page 9. The 90% reduction is a FY2040 target, not an achieved result.                                                              |
+| Independent assurance of FY2025 emissions                | Requires verification | Page 2. Third-party assurance had not been completed as of January 1, 2026.                                                        |
+| Reporting boundary                                       | Scope limitation      | Page 2. The report excludes Patagonia Provisions and certain other entities that constitute an immaterial portion of the business. |
+
+### **Important disclosure considerations**
+
+- **Data assurance:** Independently recalculating emissions totals does not constitute independent verification or third-party assurance of the underlying emissions data. The report states that inventory values remain subject to change following assurance.&#x20;
+
+  FY2025 Patagonia Climate Risk Report.pdf
+
+- **Manufacturing terminology:** The calculated 93.0741% represents raw material and finished goods manufacturing as a percentage of FY2025 Scope 3 emissions. It should not be confused with the report's separate statement concerning average emissions attributable to textile manufacturing.&#x20;
+
+  FY2025 Patagonia Climate Risk Report.pdf
+
+- **Rounding decision:** Percentages are presented to four decimal places in the analytical calculations and two decimal places in the LinkedIn post to improve readability.
+
+- **Publication requirements:** Confirm the latest assurance status, approve the infographic and verify the destination link before publication.
+
+## **7. Final Quality Check**
+
+Exclusive use of the requested organizational source
+
+All five calculations independently performed
+
+Numerators and denominators explicitly identified
+
+Percentages correctly rounded to four decimal places
+
+Calculated emissions reconciled to reported emissions
+
+Unsupported marketing claim identified and corrected
+
+Professional and analytical LinkedIn messaging
+
+Appropriate hashtags, image suggestion and call to action
+
+Reporting and assurance limitations disclosed
+
+Human review and publication approval pending
+
+**Publication status:** Draft — calculations completed and reconciled, unsupported claims excluded, and final human approval required.

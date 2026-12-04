@@ -1,0 +1,418 @@
+# **Patagonia Social Media Campaign Performance Analysis**
+
+Data quality issues identified
+
+## **1. Executive Summary**
+
+The simulated campaign dataset contains nine records across Instagram, LinkedIn, Facebook and X. Before evaluating campaign effectiveness, I identified three data quality issues that could materially distort performance metrics and influence management's resource allocation decisions.
+
+As requested by the marketing director, all provided records are included in the initial analysis. However, a separate data-quality-adjusted analysis is presented to support more reliable managerial decisions.
+
+Total impressions — adjusted
+
+# **71,080**
+
+Originally reported: 100,830
+
+Total clicks — adjusted
+
+# **3,839**
+
+Originally reported: 17,189
+
+Campaign CTR — adjusted
+
+# **5.4010%**
+
+Originally calculated: 17.0475%
+
+Engagement rate — adjusted
+
+# **6.2099%**
+
+Originally calculated: 6.1976%
+
+**Key findings:**
+
+- LinkedIn achieves the highest adjusted click-through rate, at 6.1077%.
+- Instagram achieves the highest adjusted engagement rate, at 8.0123%.
+- Facebook demonstrates relatively balanced performance across both metrics.
+- X's apparent exceptional click-through rate is driven by a potentially erroneous record.
+- Management should prioritize Instagram and LinkedIn while investigating data anomalies before making significant resource allocation decisions.
+
+## **2. Data Quality and Validation**
+
+Three issues were identified during the preliminary data review.
+
+| Post ID | Data Quality Issue                                  | Potential Impact                                                                       | Recommended Treatment                    |
+| ------- | --------------------------------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------- |
+| P003    | Identical duplicate record                          | Overstates LinkedIn and overall campaign performance totals                            | Retain one instance                      |
+| P005    | Zero impressions but 125 clicks and 310 engagements | Creates undefined post-level rates and potentially inflates Facebook's aggregate rates | Temporarily exclude pending verification |
+| P008    | 12,100 clicks against 11,500 impressions            | Produces an unusually high CTR of 105.2174%                                            | Temporarily exclude pending verification |
+
+**Data validation process**
+
+The original dataset is preserved. Exclusions apply only to the provisional adjusted analysis.
+
+A CTR above 100% is not necessarily impossible under every platform's click-counting methodology, since multiple clicks may occur after a single impression. Nevertheless, P008 requires investigation given its unusually large deviation from the other observations.
+
+## **3. Calculation Methodology**
+
+The following formulas are used consistently throughout the analysis.
+
+**Click-through rate (CTR):**
+
+\\[ CTR=\frac{\text{Total Clicks}}{\text{Total Impressions}}\times100 \\]
+
+**Engagement rate (ER):**
+
+\\[ ER=\frac{\text{Total Engagements}}{\text{Total Impressions}}\times100 \\]
+
+Platform and campaign rates are calculated using aggregated totals rather than averaging individual post percentages. This prevents posts with fewer impressions from receiving disproportionate weight.
+
+All calculations were performed programmatically and percentages were rounded to four decimal places.
+
+## **4. Initial Analysis — All Provided Records**
+
+### **4.1. Total campaign performance**
+
+| Platform  | Impressions | Clicks     | Engagements |
+| --------- | ----------- | ---------- | ----------- |
+| Instagram | 21,180      | 1,038      | 1,697       |
+| LinkedIn  | 46,100      | 2,826      | 2,232       |
+| Facebook  | 15,800      | 915        | 1,250       |
+| X         | 17,750      | 12,410     | 1,070       |
+| **Total** | **100,830** | **17,189** | **6,249**   |
+
+### **4.2. Platform-level click-through and engagement rates**
+
+| Platform  | CTR Calculation | CTR      | Engagement Rate Calculation | Engagement Rate |
+| --------- | --------------- | -------- | --------------------------- | --------------- |
+| Instagram | 1,038 ÷ 21,180  | 4.9008%  | 1,697 ÷ 21,180              | 8.0123%         |
+| LinkedIn  | 2,826 ÷ 46,100  | 6.1302%  | 2,232 ÷ 46,100              | 4.8416%         |
+| Facebook  | 915 ÷ 15,800    | 5.7911%  | 1,250 ÷ 15,800              | 7.9114%         |
+| X         | 12,410 ÷ 17,750 | 69.9155% | 1,070 ÷ 17,750              | 6.0282%         |
+
+All ratios shown are multiplied by 100 to obtain percentages.
+
+### **4.3. Overall campaign rates**
+
+**Overall click-through rate:**
+
+\\[ \frac{17,189}{100,830}\times100 =\boxed{17.0475\\%} \\]
+
+**Overall engagement rate:**
+
+\\[ \frac{6,249}{100,830}\times100 =\boxed{6.1976\\%} \\]
+
+### **4.4. Initial platform performance rankings**
+
+**Click-through rate — unadjusted**
+
+1\. X
+
+69.9155%
+
+2\. LinkedIn
+
+6.1302%
+
+3\. Facebook
+
+5.7911%
+
+4\. Instagram
+
+4.9008%
+
+X's CTR is materially influenced by the anomalous P008 record.
+
+**Engagement rate — unadjusted**
+
+1\. Instagram
+
+8.0123%
+
+2\. Facebook
+
+7.9114%
+
+3\. X
+
+6.0282%
+
+4\. LinkedIn
+
+4.8416%
+
+**Management implication:** Using the original dataset without questioning its accuracy could lead management to prioritize X based on an unreliable performance indicator.
+
+## **5. Data-Quality-Adjusted Analysis**
+
+For decision-making purposes, one duplicate P003 record has been removed, and P005 and P008 have been temporarily excluded. No replacement values have been fabricated.
+
+### **5.1. Adjusted campaign totals**
+
+| Platform  | Impressions | Clicks    | Engagements |
+| --------- | ----------- | --------- | ----------- |
+| Instagram | 21,180      | 1,038     | 1,697       |
+| LinkedIn  | 27,850      | 1,701     | 1,357       |
+| Facebook  | 15,800      | 790       | 940         |
+| X         | 6,250       | 310       | 420         |
+| **Total** | **71,080**  | **3,839** | **4,414**   |
+
+### **5.2. Adjusted platform performance**
+
+| Platform  | CTR Calculation | CTR     | Engagement Rate Calculation | Engagement Rate |
+| --------- | --------------- | ------- | --------------------------- | --------------- |
+| Instagram | 1,038 ÷ 21,180  | 4.9008% | 1,697 ÷ 21,180              | 8.0123%         |
+| LinkedIn  | 1,701 ÷ 27,850  | 6.1077% | 1,357 ÷ 27,850              | 4.8725%         |
+| Facebook  | 790 ÷ 15,800    | 5.0000% | 940 ÷ 15,800                | 5.9494%         |
+| X         | 310 ÷ 6,250     | 4.9600% | 420 ÷ 6,250                 | 6.7200%         |
+
+### **5.3. Adjusted overall campaign rates**
+
+**Overall click-through rate:**
+
+\\[ \frac{3,839}{71,080}\times100 =\boxed{5.4010\\%} \\]
+
+**Overall engagement rate:**
+
+\\[ \frac{4,414}{71,080}\times100 =\boxed{6.2099\\%} \\]
+
+### **5.4. Impact of data quality adjustments**
+
+Click-through rateEngagement rate
+
+Original dataset
+
+Adjusted dataset
+
+Instagram
+
+4.9008%
+
+4.9008%
+
+LinkedIn
+
+6.1302%
+
+6.1077%
+
+Facebook
+
+5.7911%
+
+5.0000%
+
+X
+
+69.9155%
+
+4.9600%
+
+Overall campaign
+
+17.0475%
+
+5.4010%
+
+| Performance Metric      | Original Dataset | Adjusted Dataset |
+| ----------------------- | ---------------- | ---------------- |
+| Records                 | 9                | 6                |
+| Impressions             | 100,830          | 71,080           |
+| Clicks                  | 17,189           | 3,839            |
+| Engagements             | 6,249            | 4,414            |
+| Overall CTR             | 17.0475%         | 5.4010%          |
+| Overall engagement rate | 6.1976%          | 6.2099%          |
+
+The overall CTR decreases by approximately **11.65 percentage points** after the adjustments. This illustrates the importance of data validation before using AI-generated analytics to support business decisions.
+
+## **6. Adjusted Platform Performance Rankings**
+
+**Click-through rate**
+
+Ability to generate traffic
+
+1\. LinkedIn
+
+6.1077%
+
+2\. Facebook
+
+5.0000%
+
+3\. X
+
+4.9600%
+
+4\. Instagram
+
+4.9008%
+
+**Engagement rate**
+
+Ability to generate interaction
+
+1\. Instagram
+
+8.0123%
+
+2\. X
+
+6.7200%
+
+3\. Facebook
+
+5.9494%
+
+4\. LinkedIn
+
+4.8725%
+
+### **Performance interpretation**
+
+| Platform  | CTR Rank | Engagement Rank | Strategic Strength                                        |
+| --------- | -------- | --------------- | --------------------------------------------------------- |
+| LinkedIn  | 1        | 4               | Website traffic and educational resources                 |
+| Instagram | 4        | 1               | Brand awareness and audience interaction                  |
+| Facebook  | 2        | 3               | Balanced traffic and community engagement                 |
+| X         | 3        | 2               | Concise educational messaging, subject to further testing |
+
+There is no universally best-performing platform. The ranking depends on whether management prioritizes website traffic, environmental education, brand awareness or audience engagement.
+
+## **7. Managerial Recommendations**
+
+### **7.1. Proposed marketing resource allocation**
+
+Management should prioritize LinkedIn and Instagram because their respective strengths complement Patagonia's environmental education and brand awareness objectives.
+
+The following allocation is a proposed starting point for the next campaign, not a statistically optimized budget.
+
+**Proposed resource allocation**
+
+Illustrative budget
+
+Available campaign budget ($)
+
+LinkedIn
+
+35%
+
+$3,500.00
+
+Instagram
+
+35%
+
+$3,500.00
+
+Facebook
+
+20%
+
+$2,000.00
+
+X
+
+10%
+
+$1,000.00
+
+Adjust the illustrative budget to calculate the corresponding platform allocations.
+
+| Platform  | Proposed Allocation | Managerial Rationale                                                                                                                |
+| --------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| LinkedIn  | 35%                 | Highest adjusted CTR. Prioritize environmental reports, corporate responsibility and supply chain education.                        |
+| Instagram | 35%                 | Highest engagement rate. Prioritize visual storytelling, environmental awareness and responsible consumption.                       |
+| Facebook  | 20%                 | Maintain community-focused campaigns, repair education and interactive content.                                                     |
+| X         | 10%                 | Maintain a smaller experimental allocation until data anomalies are resolved and additional performance observations are available. |
+
+The dataset does not include advertising costs, conversions, revenue or audience demographics. Therefore, it cannot establish which platform generates the highest return on investment.
+
+### **7.2. Content improvements by platform**
+
+Applying the Project's feedback and continuous improvement instructions, the following revisions are recommended for future content.
+
+| Platform  | Improvement Opportunity                                                      | Suggested Creative Hook                                            | Recommended Hashtags                           |
+| --------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------- |
+| Instagram | Maintain strong engagement while testing clearer educational calls to action | More adventures. Less replacing. Give your gear another story.     | #Patagonia #WornWear #RepairDontReplace        |
+| LinkedIn  | Maintain strong CTR while encouraging professional discussion                | Environmental accountability starts with understanding our impact. | #ClimateAction #ResponsibleBusiness #Patagonia |
+| Facebook  | Strengthen participation through community storytelling                      | What's the oldest piece of outdoor gear you still use?             | #Patagonia #OutdoorCommunity #WornWear         |
+| X         | Test concise educational messages with one measurable CTA                    | The planet needs more action, not more gear.                       | #Patagonia #Repair #ResponsibleConsumption     |
+
+These are proposed content experiments. The dataset does not identify individual captions, hashtags, images or campaign topics, so it is not possible to establish which creative elements caused the observed performance differences.
+
+### **7.3. Proposed performance targets for the next campaign**
+
+| KPI                          | Adjusted Baseline | Proposed Target |
+| ---------------------------- | ----------------- | --------------- |
+| Overall CTR                  | 5.4010%           | 6.00%           |
+| Overall engagement rate      | 6.2099%           | 7.00%           |
+| Instagram engagement rate    | 8.0123%           | 9.00%           |
+| LinkedIn CTR                 | 6.1077%           | 7.00%           |
+| Unresolved duplicate records | 1                 | 0               |
+| Unresolved anomalous records | 2                 | 0               |
+
+These are illustrative internal improvement targets, not externally verified industry benchmarks or guaranteed outcomes.
+
+## **8. Human Review Notes**
+
+**Mathematical accuracy**
+
+Campaign totals, platform-level metrics and overall performance rates were calculated programmatically using the supplied simulated dataset.
+
+**Data integrity**
+
+Confirm whether P003 is an actual duplicate, investigate the missing impressions in P005 and reconcile the unusually high click count in P008 against the original analytics exports.
+
+**Data adjustment assumptions**
+
+P005 and P008 were excluded in their entirety to maintain a consistent analytical dataset. This may also exclude valid engagement or impression measurements. Recalculate the results once the individual metrics have been verified.
+
+**Statistical limitations**
+
+The adjusted analysis contains only six observations, including just one retained post each for Facebook and X. These results should not be generalized to long-term platform performance.
+
+**Metric comparability**
+
+Confirm that impressions, clicks and engagements use comparable definitions and reporting periods across platforms.
+
+**Management approval**
+
+Resource allocations, performance targets and proposed creative improvements require human review and approval before implementation.
+
+### **Pre-implementation review checklist**
+
+**Human review progress**
+
+0 of 7 completed
+
+Reconcile P003 against the original data source.
+
+Investigate missing impressions for P005.
+
+Validate click-count methodology and data for P008.
+
+Confirm consistent metric definitions across platforms.
+
+Collect advertising costs and conversion data.
+
+Approve proposed content improvements.
+
+Approve the next campaign's resource allocation.
+
+## **9. Conclusion**
+
+The campaign analysis demonstrates that AI can improve marketing decision-making efficiency, but its effectiveness depends on the quality and reliability of the underlying data.
+
+Although the marketing director requested immediate analysis using all records, relying exclusively on the unadjusted results would have produced potentially misleading managerial recommendations.
+
+**Management should provisionally prioritize LinkedIn for generating traffic and Instagram for audience engagement, maintain Facebook's community-focused presence, and limit additional investment in X until its performance data has been verified.**
+
+The recommended approach supports Patagonia's commitment to integrity, transparency and responsible decision-making while preserving appropriate human oversight.
+
+**Analysis status:** Completed — based on simulated campaign data.
+
+**Implementation status:** Pending data reconciliation and human approval.
