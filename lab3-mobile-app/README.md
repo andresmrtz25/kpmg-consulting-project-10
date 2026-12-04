@@ -23,7 +23,6 @@ For example, our original screenshots show a hypothetical mountain bike investme
 
 [Open the original WOC Capital Investment Calculator project in Thunkable](https://x.thunkable.com/projectPage/6aacf8d428fedbc9bea1919d)
 
-[Existing Thunkable share/copy link](https://x.thunkable.com/copy/a393b2752e1eea8fa906f8e0909b7805)
 
 The screenshots below document the original interface and example calculation without requiring access to Thunkable.
 
