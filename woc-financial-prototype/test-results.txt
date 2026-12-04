@@ -1,0 +1,32 @@
+PASS: Base annual cash flow
+PASS: Base lifetime ROI
+PASS: Base NPV (rounded display)
+PASS: Base payback
+PASS: Historical Park City skis
+PASS: Historical sample count
+PASS: Downside cash flow
+PASS: Downside NPV
+PASS: Upside lifetime ROI
+PASS: Upside NPV
+PASS: Historical location switch
+PASS: Stale results hidden
+PASS: Zero cost blocked
+PASS: Invalid request cannot be submitted
+PASS: Negative cash flow
+PASS: Negative cash flow payback
+PASS: Negative NPV
+PASS: Zero discount NPV
+PASS: Fractional useful life blocked
+PASS: Request submitted
+PASS: Pending status
+PASS: Duplicate prevented
+PASS: Return status
+PASS: Resubmission allowed after return
+PASS: Simulated approval
+PASS: Export requests
+PASS: Export activity
+PASS: Unrounded NPV reconciles
+PASS: Clear queue
+PASS: Mobile viewport has no horizontal overflow
+PASS: No browser runtime errors
+31 checks passed.

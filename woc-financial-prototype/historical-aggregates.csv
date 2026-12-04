@@ -1,0 +1,13 @@
+Location,Asset_Type,Record_Count,Mean_Reported_ROI_Percent
+Downtown SLC,E-Bikes,35,35.9428571429
+Downtown SLC,Guided Tour Vans,41,-24.8487804878
+Downtown SLC,High-End Skis,26,-33.1576923077
+Downtown SLC,Store Remodel,35,-8.2514285714
+Park City,E-Bikes,37,-18.3027027027
+Park City,Guided Tour Vans,36,-13.2138888889
+Park City,High-End Skis,34,75.2411764706
+Park City,Store Remodel,31,-27.4548387097
+Sandy,E-Bikes,33,-19.4515151515
+Sandy,Guided Tour Vans,35,-20.7028571429
+Sandy,High-End Skis,23,-6.2782608696
+Sandy,Store Remodel,34,-12.0235294118
