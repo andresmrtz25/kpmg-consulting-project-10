@@ -86,10 +86,9 @@ We favor a hybrid sourcing strategy: retain ownership of financial data, busines
 
 | Team member | Primary role |
 | --- | --- |
-| Tristan Cruwys | Data Analyst |
+| Tristan Cruwys | Data Analyst and Solution Designer |
 | Andres Martinez | Technology Builder and Risk & Governance Lead |
 | Summer Glick | Project Lead and Presentation Lead |
-| Hunter Dermody | Solution Designer |
 
 ## Documentation and provenance
 
