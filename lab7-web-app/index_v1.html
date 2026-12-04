@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A demonstration of the current Accounts Payable invoice approval and payment tracking process, including duplicate-payment risks.">
+  <title>Invoice Tracking | Accounting & Finance</title>
+
+  <!-- Bootstrap 5: pinned stable release. External dependencies require approval before production use. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Site-specific styling: neutral placeholder palette until an approved brand theme is provided. -->
+  <style>
+    :root {
+      --ink: #202830;
+      --subtle-ink: #4e5963;
+      --canvas: #f5f6f7;
+      --line: #d9dee2;
+      --deep: #18232d;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); line-height: 1.65; }
+    a { text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid #667785; outline-offset: 3px; }
+    .skip-link { position: absolute; top: -100px; left: 1rem; z-index: 2000; padding: .65rem 1rem; background: #fff; color: var(--ink); }
+    .skip-link:focus { top: 1rem; }
+    .site-nav { background: var(--deep); }
+    .navbar-brand { font-weight: 750; letter-spacing: .01em; }
+    .navbar-nav .nav-link { color: #edf1f3; }
+    .navbar-nav .nav-link:hover, .navbar-nav .nav-link:focus { color: #fff; text-decoration: underline; }
+    .hero { background: var(--deep); color: #fff; padding: clamp(4rem, 8vw, 7rem) 0; }
+    .eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 750; }
+    .hero .eyebrow { color: #dce4e9; }
+    .hero .lead { color: #e5eaed; max-width: 40rem; }
+    .hero-card { background: #fff; color: var(--ink); border-radius: 1rem; padding: 1.7rem; box-shadow: 0 15px 35px rgba(0,0,0,.18); }
+    .hero-card .item + .item { border-top: 1px solid var(--line); padding-top: .85rem; margin-top: .85rem; }
+    .section-space { padding: 5rem 0; }
+    .section-muted { background: var(--canvas); }
+    .section-intro { max-width: 45rem; color: var(--subtle-ink); }
+    .process-card { border: 1px solid var(--line); border-radius: .85rem; padding: 1.5rem; height: 100%; background: #fff; }
+    .step-number { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--deep); color: #fff; font-weight: 750; margin-bottom: 1rem; }
+    .note { border: 1px solid #aeb8c0; border-left: 5px solid #4e5963; background: #fff; border-radius: .45rem; padding: 1rem 1.25rem; }
+    .sample-panel { background: #fff; border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 3vw, 2rem); }
+    .table thead th { background: #eef0f2; color: var(--ink); white-space: nowrap; }
+    .table td, .table th { vertical-align: middle; padding: .9rem .75rem; }
+    .status { display: inline-block; border: 1px solid #88949d; border-radius: 50rem; padding: .2rem .6rem; font-size: .85rem; font-weight: 650; white-space: nowrap; }
+    .status.review { border-style: dashed; }
+    .btn-dark { background: var(--deep); border-color: var(--deep); }
+    .btn-outline-light:hover { color: var(--deep); }
+    footer { background: var(--deep); color: #e8edf0; }
+    footer a { color: #fff; }
+    footer a:hover { color: #fff; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <!-- Accessibility: keyboard users can skip repeated navigation. -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Navigation: three same-page destinations and a mobile-friendly Bootstrap menu. -->
+  <nav class="navbar navbar-expand-lg navbar-dark site-nav sticky-top" aria-label="Primary navigation">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Accounting <span class="fw-normal">/ Invoice Tracking</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryMenu" aria-controls="primaryMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="primaryMenu">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero: explains the purpose of the current, manual invoice-tracking process. -->
+    <header id="home" class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <p class="eyebrow mb-3">Accounting operations · Current process</p>
+            <h1 class="display-4 fw-bold lh-sm mb-4">Following every invoice from receipt to payment.</h1>
+            <p class="lead mb-4">Accounts Payable and Finance work together to review invoices, obtain approval, and schedule payments. Today's process relies on a shared tracker and email coordination, which can make duplicate submissions difficult to spot.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#updates" class="btn btn-light btn-lg">View current information</a>
+              <a href="#about" class="btn btn-outline-light btn-lg">How it works</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="hero-card" aria-label="Current process summary">
+              <p class="eyebrow text-secondary mb-3">At a glance</p>
+              <div class="item"><strong class="d-block">Process owner</strong><span>Accounts Payable, with Finance approval</span></div>
+              <div class="item"><strong class="d-block">Tracking method</strong><span>Shared invoice log and email follow-ups</span></div>
+              <div class="item"><strong class="d-block">Known challenge</strong><span>Risk of paying the same invoice more than once</span></div>
+              <div class="item"><strong class="d-block">Current scope</strong><span>Manual review and payment status updates</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- About: who uses the process, why it matters, and the three basic workflow steps. -->
+    <section id="about" class="section-space" aria-labelledby="about-title">
+      <div class="container">
+        <p class="eyebrow text-secondary mb-2">About the process</p>
+        <h2 id="about-title" class="fw-bold mb-3">A shared workflow for accurate, timely payments</h2>
+        <p class="section-intro mb-4">Accounts Payable receives supplier invoices and maintains the invoice log. Finance reviews requests and confirms approvals. Both departments need a reliable record of what has been received, approved, and paid to prevent errors and maintain supplier relationships.</p>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="process-card">
+              <span class="step-number" aria-hidden="true">1</span>
+              <h3 class="h5 fw-bold">Receive and record</h3>
+              <p class="mb-0">AP collects invoices from a shared inbox and enters the supplier, invoice number, amount, and received date in a shared tracking spreadsheet.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="process-card">
+              <span class="step-number" aria-hidden="true">2</span>
+              <h3 class="h5 fw-bold">Request approval</h3>
+              <p class="mb-0">AP forwards invoice details to Finance or the designated approver. Approval decisions and questions are communicated by email and recorded manually.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="process-card">
+              <span class="step-number" aria-hidden="true">3</span>
+              <h3 class="h5 fw-bold">Schedule and mark paid</h3>
+              <p class="mb-0">After approval, AP schedules the payment in the accounting system and updates the tracker. Staff must manually verify that the invoice has not already been paid.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current information: fictional sample records only, not a live financial system. -->
+    <section id="updates" class="section-space section-muted" aria-labelledby="updates-title">
+      <div class="container">
+        <p class="eyebrow text-secondary mb-2">Current information</p>
+        <h2 id="updates-title" class="fw-bold mb-3">Invoice status overview</h2>
+        <p class="section-intro mb-4">This sample register illustrates how staff currently follow invoice approvals and payment readiness. Records below are fictional and do not reflect actual supplier accounts or financial activity.</p>
+        <div class="note mb-4" role="note">
+          <h3 class="h6 fw-bold mb-2">Known issue: duplicate-payment risk</h3>
+          <p class="mb-0">An invoice may arrive more than once or be added to the shared log twice. In the example below, invoice <strong>NS-2048</strong> appears in two entries. Staff need to compare supplier, invoice number, amount, and prior payment history before releasing payment.</p>
+        </div>
+
+        <div class="sample-panel">
+          <div class="row align-items-end g-3 mb-3">
+            <div class="col-lg-5">
+              <h3 class="h5 fw-bold mb-1">Illustrative invoice register</h3>
+              <p class="text-secondary small mb-0">Demo records only · No live approvals or payments</p>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+              <label for="invoiceSearch" class="form-label fw-semibold">Search sample invoices</label>
+              <input id="invoiceSearch" class="form-control" type="search" placeholder="Invoice # or supplier" autocomplete="off">
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <label for="statusFilter" class="form-label fw-semibold">Filter by status</label>
+              <select id="statusFilter" class="form-select">
+                <option value="all">All statuses</option>
+                <option value="pending">Pending approval</option>
+                <option value="approved">Approved for payment</option>
+                <option value="review">Review needed</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="resultCount" class="small text-secondary" role="status" aria-live="polite">Showing 4 of 4 sample invoices</p>
+          <div class="table-responsive" role="region" aria-label="Sample invoice table, horizontally scrollable on small screens" tabindex="0">
+            <table class="table table-hover mb-0">
+              <caption class="visually-hidden">Fictional invoice entries showing the current approval and payment tracking process.</caption>
+              <thead>
+                <tr><th scope="col">Invoice #</th><th scope="col">Supplier</th><th scope="col">Received</th><th scope="col">Amount</th><th scope="col">Current status</th></tr>
+              </thead>
+              <tbody>
+                <tr data-invoice-row data-status="pending"><th scope="row">NS-2048</th><td>Northstar Office Supply</td><td>Oct 28, 2026</td><td>$1,250.00</td><td><span class="status">Pending approval</span></td></tr>
+                <tr data-invoice-row data-status="approved"><th scope="row">CL-1180</th><td>Clearline Services</td><td>Oct 29, 2026</td><td>$890.00</td><td><span class="status">Approved for payment</span></td></tr>
+                <tr data-invoice-row data-status="review"><th scope="row">NS-2048</th><td>Northstar Office Supply</td><td>Oct 30, 2026</td><td>$1,250.00</td><td><span class="status review">Review needed</span></td></tr>
+                <tr data-invoice-row data-status="pending"><th scope="row">SP-5608</th><td>Summit Printing</td><td>Oct 30, 2026</td><td>$420.50</td><td><span class="status">Pending approval</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="emptyState" class="text-center py-4 mb-0" hidden>No sample invoices match your search or filter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact: a visible next step, without collecting financial or personal data. -->
+    <section id="contact" class="section-space" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <p class="eyebrow text-secondary mb-2">Contact</p>
+            <h2 id="contact-title" class="fw-bold mb-3">Have a question about an invoice?</h2>
+            <p class="section-intro mb-0">Contact Accounts Payable to confirm whether an invoice has been received or recorded. Finance handles approval questions. Before escalating a possible duplicate, check the supplier name, invoice number, amount, and existing tracking entry.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-dark btn-lg" href="mailto:ap-team@example.com?subject=Invoice%20tracking%20question">Email Accounts Payable</a>
+            <p class="small text-secondary mt-2 mb-0">Demonstration email address. Replace before publishing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: clear ownership and transparent prototype disclaimer. -->
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© 2026 Accounting & Finance · Invoice Tracking Prototype</span>
+      <span><a href="#home">Back to top</a> · Contact: <a href="mailto:ap-team@example.com">AP team (sample)</a></span>
+    </div>
+  </footer>
+
+  <!-- Bootstrap powers the responsive navigation menu. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Client-side demo filtering. It does not submit, save, approve, or pay invoices. -->
+  <script>
+    const searchInput = document.getElementById('invoiceSearch');
+    const statusFilter = document.getElementById('statusFilter');
+    const invoiceRows = Array.from(document.querySelectorAll('[data-invoice-row]'));
+    const resultCount = document.getElementById('resultCount');
+    const emptyState = document.getElementById('emptyState');
+
+    function filterInvoices() {
+      const query = searchInput.value.trim().toLowerCase();
+      const status = statusFilter.value;
+      let visible = 0;
+
+      invoiceRows.forEach((row) => {
+        const matchesQuery = row.textContent.toLowerCase().includes(query);
+        const matchesStatus = status === 'all' || row.dataset.status === status;
+        const show = matchesQuery && matchesStatus;
+        row.classList.toggle('d-none', !show);
+        if (show) visible += 1;
+      });
+
+      resultCount.textContent = `Showing ${visible} of ${invoiceRows.length} sample invoices`;
+      emptyState.hidden = visible !== 0;
+    }
+
+    searchInput.addEventListener('input', filterInvoices);
+    statusFilter.addEventListener('change', filterInvoices);
+  </script>
+</body>
+</html>

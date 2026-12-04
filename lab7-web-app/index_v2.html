@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A client-side accounting demo for submitting invoices, identifying potential duplicates, and tracking approvals and payments.">
+  <title>Invoice Tracking | Accounting &amp; Finance | Draft 2</title>
+
+  <!-- Bootstrap 5.3.8: retained from Draft 1. Review third-party dependencies before production. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+  <!-- Accessible, responsive placeholder design. Replace with approved brand styles before publication. -->
+  <style>
+    :root {
+      --ink: #202830;
+      --subtle-ink: #46535d;
+      --canvas: #f5f6f7;
+      --line: #d4dce2;
+      --deep: #18232d;
+      --accent: #234e70;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); line-height: 1.6; font-size: 1rem; }
+    a { text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid #f0a638 !important; outline-offset: 3px; }
+    .skip-link { position: absolute; top: -100px; left: 1rem; z-index: 2000; padding: .65rem 1rem; background: #fff; color: var(--ink); }
+    .skip-link:focus { top: 1rem; }
+    .site-nav { background: var(--deep); }
+    .navbar-brand { font-weight: 750; letter-spacing: .01em; }
+    .navbar-nav .nav-link { color: #edf1f3; }
+    .navbar-nav .nav-link:hover, .navbar-nav .nav-link:focus { color: #fff; text-decoration: underline; }
+    .hero { background: var(--deep); color: #fff; padding: clamp(3.5rem, 7vw, 6rem) 0; }
+    .eyebrow { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 750; }
+    .hero .eyebrow { color: #dce4e9; }
+    .hero .lead { color: #e5eaed; max-width: 42rem; }
+    .hero-card { background: #fff; color: var(--ink); border-radius: 1rem; padding: 1.7rem; box-shadow: 0 15px 35px rgba(0,0,0,.18); }
+    .hero-card .item + .item { border-top: 1px solid var(--line); padding-top: .85rem; margin-top: .85rem; }
+    .section-space { padding: clamp(3rem, 6vw, 5rem) 0; }
+    .section-muted { background: var(--canvas); }
+    .section-intro { max-width: 53rem; color: var(--subtle-ink); }
+    .process-card { border: 1px solid var(--line); border-radius: .85rem; padding: 1.5rem; height: 100%; background: #fff; }
+    .step-number { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--deep); color: #fff; font-weight: 750; margin-bottom: 1rem; }
+    .note { border: 1px solid #aeb8c0; border-left: 5px solid #4e5963; background: #fff; border-radius: .45rem; padding: 1rem 1.25rem; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 3vw, 2rem); }
+    .muted-card { background: var(--canvas); border-radius: .8rem; padding: 1.25rem; height: 100%; }
+    .table thead th { background: #eef0f2; color: var(--ink); white-space: nowrap; }
+    .table td, .table th { vertical-align: middle; padding: .85rem .75rem; }
+    .status { display: inline-block; background: #fff; border: 1px solid #697781; border-radius: 50rem; padding: .18rem .62rem; font-size: .82rem; font-weight: 700; white-space: nowrap; }
+    .status.review { background: #fff6de; color: #664200; border-color: #ad7906; }
+    .status.approved { background: #e8f3fb; color: #174b6c; border-color: #39789f; }
+    .status.paid { background: #e7f4ea; color: #1b5e32; border-color: #44875b; }
+    .status.rejected { background: #eff0f2; color: #404950; border-color: #838c93; }
+    .stat-tile { background: #fff; border: 1px solid var(--line); border-radius: .75rem; padding: 1rem 1.15rem; height: 100%; }
+    .stat-value { font-size: 1.9rem; font-weight: 800; line-height: 1.2; }
+    .stat-label { color: var(--subtle-ink); font-size: .88rem; }
+    .form-text { color: var(--subtle-ink); }
+    .form-control, .form-select { border-color: #87939c; }
+    .btn-dark { background: var(--deep); border-color: var(--deep); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); }
+    .btn-primary:hover, .btn-primary:focus { background: #173953; border-color: #173953; }
+    .btn-outline-light:hover { color: var(--deep); }
+    .workflow { display: flex; gap: .4rem; padding: 0; margin: .75rem 0 0; list-style: none; }
+    .workflow li { flex: 1; font-size: .8rem; padding: .55rem .25rem; border-top: 5px solid var(--line); text-align: center; color: var(--subtle-ink); }
+    .workflow li.done { border-top-color: #246544; color: #185136; font-weight: 700; }
+    .workflow li.current { border-top-color: var(--accent); color: var(--deep); font-weight: 750; }
+    .workflow li.hold { border-top-color: #ad7906; color: #664200; font-weight: 700; }
+    .detail-metadata dt { font-size: .8rem; color: var(--subtle-ink); font-weight: 700; }
+    .detail-metadata dd { margin-bottom: 1rem; overflow-wrap: anywhere; }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .feedback { border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: .4rem; padding: .9rem 1.1rem; }
+    .feedback:empty { display: none; }
+    .feedback.warning { background: #fff6de; border-left-color: #976400; }
+    .feedback.success { background: #edf8f0; border-left-color: #237040; }
+    .feedback.error { background: #fff1ef; border-left-color: #ab382b; }
+    .feedback.info { background: #eef5fa; }
+    [hidden] { display: none !important; }
+    footer { background: var(--deep); color: #e8edf0; }
+    footer a { color: #fff; }
+    footer a:hover { color: #fff; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (max-width: 575.98px) { .workflow li { font-size: .72rem; } .detail-actions .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+  <!-- Accessibility: allow keyboard users to bypass repeated navigation. -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Core Draft 1 navigation retained; new Submit and Tracker links are added. -->
+  <nav class="navbar navbar-expand-lg navbar-dark site-nav sticky-top" aria-label="Primary navigation">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Accounting <span class="fw-normal">/ Invoice Tracking</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryMenu" aria-controls="primaryMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="primaryMenu">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#submit">Submit invoice</a></li>
+          <li class="nav-item"><a class="nav-link" href="#updates">Tracker</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Core Draft 1 hero: same business area, users, manual-process baseline and risk. -->
+    <header id="home" class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <p class="eyebrow mb-3">Accounting operations · Draft 2 process prototype</p>
+            <h1 class="display-4 fw-bold lh-sm mb-4">Following every invoice from receipt to payment.</h1>
+            <p class="lead mb-4">Accounts Payable and Finance review invoices, obtain approval, and schedule payments. The current process relies on a shared tracker and email coordination, which can make duplicate submissions difficult to spot. This prototype demonstrates a more structured intake and status workflow.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#submit" class="btn btn-light btn-lg">Submit a demo invoice</a>
+              <a href="#updates" class="btn btn-outline-light btn-lg">View invoice tracker</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="hero-card" aria-label="Process summary">
+              <p class="eyebrow text-secondary mb-3">At a glance</p>
+              <div class="item"><strong class="d-block">Process owner</strong><span>Accounts Payable, with Finance approval</span></div>
+              <div class="item"><strong class="d-block">Original tracking method</strong><span>Shared invoice log and email follow-ups</span></div>
+              <div class="item"><strong class="d-block">Known challenge</strong><span>Risk of paying the same invoice more than once</span></div>
+              <div class="item"><strong class="d-block">Draft 2 improvements</strong><span>Validated submission and interactive approval/payment tracking</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Core Draft 1 About section and three process stages, preserved as the baseline. -->
+    <section id="about" class="section-space" aria-labelledby="about-title">
+      <div class="container">
+        <p class="eyebrow text-secondary mb-2">About the process</p>
+        <h2 id="about-title" class="fw-bold mb-3">A shared workflow for accurate, timely payments</h2>
+        <p class="section-intro mb-4">Accounts Payable receives supplier invoices and maintains the invoice log. Finance reviews requests and confirms approvals. Both departments need a reliable record of what has been received, approved, and paid to prevent errors and maintain supplier relationships.</p>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="process-card">
+              <span class="step-number" aria-hidden="true">1</span>
+              <h3 class="h5 fw-bold">Receive and record</h3>
+              <p class="mb-0">Originally, AP collected invoices from a shared inbox and manually entered supplier, invoice number, amount, and received date into a spreadsheet. Draft 2 standardizes these fields in a validated form.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="process-card">
+              <span class="step-number" aria-hidden="true">2</span>
+              <h3 class="h5 fw-bold">Request approval</h3>
+              <p class="mb-0">Originally, AP forwarded details to Finance and recorded emailed decisions manually. Draft 2 illustrates review, approval, and exception handling in one tracker.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="process-card">
+              <span class="step-number" aria-hidden="true">3</span>
+              <h3 class="h5 fw-bold">Schedule and mark paid</h3>
+              <p class="mb-0">After approval, AP schedules payment in the accounting system. Draft 2 records a simulated payment reference and blocks payment-recording while a duplicate concern remains unresolved.</p>
+            </article>
+          </div>
+        </div>
+        <div class="note mt-4" role="note"><strong>Prototype boundary:</strong> All sample invoices are fictional. This browser-only tool does not send invoices, authenticate approvers, connect to an accounting system, or move money. Use fictional information only.</div>
+      </div>
+    </section>
+
+    <!-- NEW FEATURE 1: validated invoice intake and duplicate detection. -->
+    <!-- Process benefit: standardized data entry eliminates missing fields and detects repeated invoices before creating a new entry. -->
+    <section id="submit" class="section-space section-muted" aria-labelledby="submit-title">
+      <div class="container">
+        <p class="eyebrow text-secondary mb-2">New in Draft 2 · Improvement 1</p>
+        <h2 id="submit-title" class="fw-bold mb-3">Submit an invoice for review</h2>
+        <p class="section-intro mb-4">Enter a fictional invoice below. Required fields and format checks reduce incomplete records. The page checks the supplier and invoice number against active entries before accepting a submission.</p>
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="panel">
+              <h3 class="h5 fw-bold mb-3">Invoice intake form</h3>
+              <p class="small text-secondary">Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">asterisk</span> are required. Do not enter real supplier or payment information.</p>
+              <form id="invoiceForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="supplier" class="form-label fw-semibold">Supplier name *</label>
+                    <input class="form-control" id="supplier" name="supplier" type="text" minlength="2" maxlength="100" autocomplete="off" required aria-describedby="supplierHint supplierError" placeholder="e.g., Northstar Office Supply">
+                    <div id="supplierHint" class="form-text">Use a consistent supplier name.</div>
+                    <div id="supplierError" class="invalid-feedback">Enter a supplier name with at least 2 characters.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="invoiceNumber" class="form-label fw-semibold">Invoice number *</label>
+                    <input class="form-control" id="invoiceNumber" name="invoiceNumber" type="text" maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9._/-]{1,39}" autocomplete="off" required aria-describedby="invoiceNumberHint invoiceNumberError" placeholder="e.g., NS-3001">
+                    <div id="invoiceNumberHint" class="form-text">2 to 40 characters; letters, numbers, - / . _</div>
+                    <div id="invoiceNumberError" class="invalid-feedback">Enter a valid invoice number (2–40 allowed characters).</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="amount" class="form-label fw-semibold">Invoice amount (USD) *</label>
+                    <input class="form-control" id="amount" name="amount" type="number" min="0.01" max="1000000" step="0.01" required aria-describedby="amountHint amountError" placeholder="e.g., 425.50">
+                    <div id="amountHint" class="form-text">Greater than $0, up to $1,000,000.</div>
+                    <div id="amountError" class="invalid-feedback">Enter an amount from $0.01 to $1,000,000 with at most 2 decimal places.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="receivedDate" class="form-label fw-semibold">Date received *</label>
+                    <input class="form-control" id="receivedDate" name="receivedDate" type="date" required aria-describedby="dateError">
+                    <div id="dateError" class="invalid-feedback">Select a valid date that is not in the future.</div>
+                  </div>
+                </div>
+                <div id="duplicateFeedback" class="feedback info mt-4" role="status" aria-live="polite">Enter a supplier and invoice number to check for duplicates.</div>
+                <div id="formMessage" class="mt-3" role="status" aria-live="polite"></div>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                  <button class="btn btn-primary btn-lg" type="submit">Check and submit invoice</button>
+                  <button class="btn btn-outline-secondary btn-lg" type="reset">Clear form</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="muted-card border">
+              <h3 class="h5 fw-bold">How the duplicate check works</h3>
+              <ol class="ps-3 mb-3">
+                <li class="mb-2">Normalize supplier names and invoice numbers (ignore capitalization, spaces, and punctuation).</li>
+                <li class="mb-2">Block a submission if that supplier/invoice-number combination already exists, including a rejected entry.</li>
+                <li>Flag invoices for review if the same supplier and amount appear within 7 days, even under different numbers.</li>
+              </ol>
+              <p class="small mb-0"><strong>Why this helps:</strong> Duplicate numbers are stopped at intake; possible look-alikes are routed for human review rather than automatically approved. Same-amount matches can be legitimate, so a person must decide.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW FEATURE 2: searchable, filterable, interactive approval/payment status tracker. -->
+    <!-- Process benefit: one demo register shows current ownership, stage, updates, and controlled next actions. -->
+    <section id="updates" class="section-space" aria-labelledby="updates-title">
+      <div class="container">
+        <p class="eyebrow text-secondary mb-2">Current information · Improvement 2</p>
+        <h2 id="updates-title" class="fw-bold mb-3">Interactive invoice status tracker</h2>
+        <p class="section-intro mb-4">The original sample register is now interactive. Accounts Payable and Finance can locate a record, inspect its workflow stage, and demonstrate the steps from pending approval to payment recording. These actions update this demo only.</p>
+        <div class="note mb-4" role="note">
+          <h3 class="h6 fw-bold mb-2">Known issue from Draft 1: duplicate-payment risk</h3>
+          <p class="mb-0">Invoice <strong>NS-2048</strong> appears twice in the original fictional records for Northstar Office Supply. The prototype places both active copies on hold for approval or payment recording until a reviewer rejects the duplicate entry.</p>
+        </div>
+
+        <div class="row row-cols-2 row-cols-lg-4 g-3 mb-4" aria-label="Current sample workflow counts">
+          <div class="col"><div class="stat-tile"><div id="pendingCount" class="stat-value">0</div><div class="stat-label">Pending approval</div></div></div>
+          <div class="col"><div class="stat-tile"><div id="reviewCount" class="stat-value">0</div><div class="stat-label">Review needed</div></div></div>
+          <div class="col"><div class="stat-tile"><div id="approvedCount" class="stat-value">0</div><div class="stat-label">Approved</div></div></div>
+          <div class="col"><div class="stat-tile"><div id="paidCount" class="stat-value">0</div><div class="stat-label">Paid (demo)</div></div></div>
+        </div>
+
+        <div class="panel">
+          <div class="row align-items-end g-3 mb-3">
+            <div class="col-lg-5">
+              <h3 class="h5 fw-bold mb-1">Illustrative invoice register</h3>
+              <p class="small text-secondary mb-0">Fictional records · Session-only demo data</p>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+              <label for="invoiceSearch" class="form-label fw-semibold">Search invoices</label>
+              <input id="invoiceSearch" class="form-control" type="search" placeholder="Invoice #, supplier, or reference" autocomplete="off">
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <label for="statusFilter" class="form-label fw-semibold">Filter by status</label>
+              <select id="statusFilter" class="form-select">
+                <option value="all">All statuses</option>
+                <option value="pending">Pending approval</option>
+                <option value="review">Review needed</option>
+                <option value="approved">Approved for payment</option>
+                <option value="paid">Paid (demo)</option>
+                <option value="rejected">Rejected duplicate</option>
+              </select>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <p id="resultCount" class="small text-secondary mb-0" role="status" aria-live="polite"></p>
+            <button id="resetDemo" type="button" class="btn btn-sm btn-outline-secondary">Reset fictional demo records</button>
+          </div>
+          <div class="table-responsive" role="region" aria-label="Invoice table, horizontally scrollable on small screens" tabindex="0">
+            <table class="table table-hover mb-0">
+              <caption class="visually-hidden">Fictional invoices with searchable status, received date, amount, last change and an action to manage the workflow.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Invoice #</th>
+                  <th scope="col">Supplier</th>
+                  <th scope="col">Received</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col">Current status</th>
+                  <th scope="col">Last updated</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceTableBody"></tbody>
+            </table>
+          </div>
+          <p id="emptyState" class="text-center py-4 mb-0" hidden>No sample invoices match your search or filter.</p>
+        </div>
+
+        <!-- NEW FEATURE 2: accessible, inline details and controlled state transitions. -->
+        <section id="invoiceDetails" class="panel mt-4" aria-labelledby="detailsTitle" hidden tabindex="-1">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+            <div>
+              <p class="eyebrow text-secondary mb-1">Selected invoice</p>
+              <h3 id="detailsTitle" class="h4 fw-bold mb-0">Invoice details</h3>
+            </div>
+            <button id="closeDetails" class="btn btn-sm btn-outline-secondary" type="button">Close details</button>
+          </div>
+          <div class="row g-3">
+            <div class="col-lg-6">
+              <dl class="detail-metadata row mb-0">
+                <div class="col-6"><dt>Supplier</dt><dd id="detailSupplier"></dd></div>
+                <div class="col-6"><dt>Invoice #</dt><dd id="detailNumber"></dd></div>
+                <div class="col-6"><dt>Amount</dt><dd id="detailAmount"></dd></div>
+                <div class="col-6"><dt>Received</dt><dd id="detailReceived"></dd></div>
+                <div class="col-6"><dt>Approval queue</dt><dd>Finance team (demo)</dd></div>
+                <div class="col-6"><dt>Payment reference</dt><dd id="detailPaymentRef"></dd></div>
+              </dl>
+            </div>
+            <div class="col-lg-6">
+              <strong class="d-block">Current status: <span id="detailStatus"></span></strong>
+              <p id="detailNote" class="small text-secondary mt-2 mb-0"></p>
+              <ol id="workflowSteps" class="workflow" aria-label="Process steps">
+                <li>Received</li><li>Approval</li><li>Ready to pay</li><li>Paid</li>
+              </ol>
+              <p class="small text-secondary mt-2">Changes are labeled as demo actions, not authenticated approvals or actual transactions.</p>
+            </div>
+          </div>
+          <div id="actionMessage" class="mt-2" role="status" aria-live="polite"></div>
+          <div id="reviewInputGroup" class="mt-3" hidden>
+            <label for="reviewReason" class="form-label fw-semibold">Reason to flag for review</label>
+            <textarea id="reviewReason" class="form-control" rows="2" maxlength="200" placeholder="Describe the question or possible duplicate"></textarea>
+            <div class="form-text">Required to place an invoice on review hold; maximum 200 characters.</div>
+          </div>
+          <div id="paymentInputGroup" class="mt-3" hidden>
+            <label for="paymentReference" class="form-label fw-semibold">Payment reference (demo) *</label>
+            <input id="paymentReference" class="form-control" type="text" minlength="4" maxlength="50" pattern="[A-Za-z0-9][A-Za-z0-9._/-]{3,49}" placeholder="e.g., DEMO-PMT-4501" aria-describedby="paymentReferenceHint">
+            <p id="paymentReferenceHint" class="form-text">Required before recording a simulated payment. Each reference must be unique in this demo.</p>
+          </div>
+          <div id="detailActions" class="detail-actions mt-3"></div>
+        </section>
+        <div class="note mt-4" role="note">
+          <strong>Data and security:</strong> Records are stored only in this browser tab using session storage when available, and may persist across refreshes until the tab/session ends. There is no shared database, login, role-based authorization, audit-grade history, or real payment connection. Do not use real financial data or treat this as a production approval control.
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Draft 1 Contact section and original example email retained. -->
+    <section id="contact" class="section-space section-muted" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <p class="eyebrow text-secondary mb-2">Contact</p>
+            <h2 id="contact-title" class="fw-bold mb-3">Have a question about an invoice?</h2>
+            <p class="section-intro mb-0">Contact Accounts Payable to confirm whether an invoice has been received or recorded. Finance handles approval questions. Before escalating a possible duplicate, check the supplier name, invoice number, amount, and existing tracking entry.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-dark btn-lg" href="mailto:ap-team@example.com?subject=Invoice%20tracking%20question">Email Accounts Payable</a>
+            <p class="small text-secondary mt-2 mb-0">Demonstration email address. Replace before publishing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Core Draft 1 footer; explicit ownership and demo disclaimer preserved. -->
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© 2026 Accounting &amp; Finance · Invoice Tracking Prototype · Draft 2</span>
+      <span><a href="#home">Back to top</a> · Contact: <a href="mailto:ap-team@example.com">AP team (sample)</a></span>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JavaScript supports the responsive mobile navigation menu. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    'use strict';
+
+    // Demo records from Draft 1: including the two NS-2048 entries that show a duplicate risk.
+    const STARTER_INVOICES = [
+      { id: 'demo-1', number: 'NS-2048', supplier: 'Northstar Office Supply', amount: 1250, received: '2026-10-28', status: 'pending', updated: '2026-10-28', note: '', paymentRef: '' },
+      { id: 'demo-2', number: 'CL-1180', supplier: 'Clearline Services', amount: 890, received: '2026-10-29', status: 'approved', updated: '2026-10-29', note: 'Finance approval recorded in example tracker.', paymentRef: '' },
+      { id: 'demo-3', number: 'NS-2048', supplier: 'Northstar Office Supply', amount: 1250, received: '2026-10-30', status: 'review', updated: '2026-10-30', note: 'Potential duplicate of invoice NS-2048.', paymentRef: '' },
+      { id: 'demo-4', number: 'SP-5608', supplier: 'Summit Printing', amount: 420.50, received: '2026-10-30', status: 'pending', updated: '2026-10-30', note: '', paymentRef: '' }
+    ];
+    const SESSION_KEY = 'ap-invoice-prototype-v2';
+    const STATUSES = {
+      pending: 'Pending approval', review: 'Review needed',
+      approved: 'Approved for payment', paid: 'Paid (demo)', rejected: 'Rejected duplicate'
+    };
+    const cloneStarter = () => STARTER_INVOICES.map((item) => ({ ...item }));
+
+    // Session storage is optional; the demo still functions if browser storage is disabled.
+    function readDemoData() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY));
+        if (Array.isArray(saved) && saved.every((item) =>
+          item && typeof item.id === 'string' && typeof item.number === 'string' &&
+          typeof item.supplier === 'string' && Number.isFinite(item.amount) &&
+          typeof item.received === 'string' && Object.hasOwn(STATUSES, item.status)
+        )) return saved;
+      } catch (error) { /* Fall back to original fictional examples. */ }
+      return cloneStarter();
+    }
+    let invoices = readDemoData();
+    let selectedId = null;
+    function saveDemoData() {
+      try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(invoices)); }
+      catch (error) { /* In-memory changes remain usable for this page view. */ }
+    }
+
+    const $ = (id) => document.getElementById(id);
+    const form = $('invoiceForm');
+    const supplierField = $('supplier');
+    const numberField = $('invoiceNumber');
+    const amountField = $('amount');
+    const dateField = $('receivedDate');
+    const paymentField = $('paymentReference');
+    const dateToday = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+    dateField.max = dateToday();
+    const currency = (value) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
+    const formatDate = (value) => {
+      const date = new Date(value + 'T12:00:00');
+      return Number.isNaN(date.getTime()) ? 'Unknown' : new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(date);
+    };
+    const normalized = (value) => String(value).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const activeRecords = () => invoices.filter((item) => item.status !== 'rejected');
+    const exactMatches = (supplier, number, excludedId = null) => activeRecords().filter((item) =>
+      item.id !== excludedId && normalized(item.supplier) === normalized(supplier) && normalized(item.number) === normalized(number));
+    // Intake also checks rejected history, so a previously rejected invoice cannot simply be re-entered.
+    const intakeMatches = (supplier, number) => invoices.filter((item) =>
+      normalized(item.supplier) === normalized(supplier) && normalized(item.number) === normalized(number));
+
+    // NEW FEATURE 1: detect same-supplier/same-amount entries from the last 7 days.
+    // These are POSSIBLE matches, not proof of fraud or error. They go to manual review.
+    function nearMatches(supplier, amount, received, excludedId = null) {
+      const inputTime = new Date(received + 'T12:00:00').getTime();
+      if (!Number.isFinite(inputTime)) return [];
+      return activeRecords().filter((item) => {
+        const recordTime = new Date(item.received + 'T12:00:00').getTime();
+        return item.id !== excludedId && normalized(item.supplier) === normalized(supplier) &&
+          Math.abs(item.amount - amount) < 0.005 && Math.abs(inputTime - recordTime) <= 7 * 86400000;
+      });
+    }
+    const feedback = (target, message, kind) => {
+      target.className = `feedback ${kind}`;
+      target.textContent = message; // textContent prevents interpreting user input as HTML.
+    };
+    const plainMessage = (target, message, kind) => {
+      target.className = kind === 'error' ? 'text-danger fw-semibold mt-3' :
+        kind === 'success' ? 'text-success-emphasis fw-semibold mt-3' : 'text-secondary mt-3';
+      target.textContent = message;
+    };
+
+    function checkPotentialDuplicates() {
+      const supplier = supplierField.value.trim();
+      const number = numberField.value.trim();
+      const amount = Number(amountField.value);
+      const received = dateField.value;
+      const target = $('duplicateFeedback');
+      if (!supplier || !number) {
+        feedback(target, 'Enter a supplier and invoice number to check for duplicates.', 'info');
+        return;
+      }
+      const duplicates = intakeMatches(supplier, number);
+      if (duplicates.length) {
+        const sample = duplicates.map((item) => `${item.number} (${STATUSES[item.status]})`).join(', ');
+        feedback(target, `Duplicate detected: ${sample}. This supplier/invoice number is already recorded, including historical entries. Submission will be blocked. Check the tracker.`, 'error');
+        return;
+      }
+      if (Number.isFinite(amount) && amount > 0 && received) {
+        const similar = nearMatches(supplier, amount, received);
+        if (similar.length) {
+          feedback(target, `Possible duplicate: ${similar.length} invoice(s) from this supplier have the same amount within 7 days. You may submit, but the new invoice will be placed on review hold.`, 'warning');
+          return;
+        }
+      }
+      feedback(target, 'No matching supplier/invoice number found among current demo records. Other duplicates may still exist.', 'success');
+    }
+    ['input', 'change'].forEach((eventName) => {
+      [supplierField, numberField, amountField, dateField].forEach((field) => field.addEventListener(eventName, () => {
+        field.setCustomValidity('');
+        checkPotentialDuplicates();
+      }));
+    });
+
+    // NEW FEATURE 1: required fields, meaningful input constraints, and an intake gate.
+    function validateInvoiceInput() {
+      [supplierField, numberField, amountField, dateField].forEach((field) => field.setCustomValidity(''));
+      supplierField.value = supplierField.value.trim();
+      numberField.value = numberField.value.trim();
+      if (supplierField.value.length < 2) supplierField.setCustomValidity('Enter at least 2 characters for supplier name.');
+      if (!/^[A-Za-z0-9][A-Za-z0-9._/-]{1,39}$/.test(numberField.value))
+        numberField.setCustomValidity('Enter a valid invoice number with 2–40 allowed characters.');
+      if (!amountField.value || !Number.isFinite(Number(amountField.value)) ||
+          Number(amountField.value) < .01 || Number(amountField.value) > 1000000 ||
+          Math.abs(Number(amountField.value) * 100 - Math.round(Number(amountField.value) * 100)) > 1e-7)
+        amountField.setCustomValidity('Enter a positive amount up to $1,000,000, with two decimal places.');
+      dateField.max = dateToday();
+      if (!dateField.value || dateField.value > dateToday() ||
+          Number.isNaN(new Date(dateField.value + 'T12:00:00').getTime()))
+        dateField.setCustomValidity('Enter a real date no later than today.');
+      form.classList.add('was-validated');
+      if (form.checkValidity()) return true;
+      const firstInvalid = form.querySelector(':invalid');
+      if (firstInvalid) firstInvalid.focus();
+      plainMessage($('formMessage'), 'Please correct the highlighted fields before submitting.', 'error');
+      return false;
+    }
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!validateInvoiceInput()) return;
+      const supplier = supplierField.value;
+      const number = numberField.value;
+      const amount = Math.round(Number(amountField.value) * 100) / 100;
+      const received = dateField.value;
+      if (intakeMatches(supplier, number).length) {
+        checkPotentialDuplicates();
+        plainMessage($('formMessage'), `Submission stopped: ${number} is already recorded for this supplier.`, 'error');
+        numberField.focus();
+        return;
+      }
+      const similar = nearMatches(supplier, amount, received);
+      const needsReview = similar.length > 0;
+      const id = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+        ? crypto.randomUUID() : `demo-${Date.now()}-${invoices.length}`;
+      invoices.push({
+        id, supplier, number, amount, received,
+        status: needsReview ? 'review' : 'pending',
+        updated: dateToday(),
+        note: needsReview ? `Possible match: same supplier and amount within 7 days (${similar.length} prior record(s)).` : '',
+        paymentRef: ''
+      });
+      saveDemoData();
+      renderTracker();
+      form.reset();
+      form.classList.remove('was-validated');
+      [supplierField, numberField, amountField, dateField].forEach((field) => field.setCustomValidity(''));
+      checkPotentialDuplicates();
+      // The reset handler clears prior feedback in a microtask; show the new success after it.
+      queueMicrotask(() => plainMessage($('formMessage'), `${number} added to the demo tracker as ${STATUSES[needsReview ? 'review' : 'pending']}. ${needsReview ? 'Finance review is required before it can advance.' : 'It is ready for Finance review.'}`, 'success'));
+      $('invoiceSearch').value = number;
+      $('statusFilter').value = 'all';
+      renderTracker();
+    });
+    form.addEventListener('reset', () => {
+      // Wait for the browser to clear form controls before refreshing messages.
+      queueMicrotask(() => {
+        form.classList.remove('was-validated');
+        [supplierField, numberField, amountField, dateField].forEach((field) => field.setCustomValidity(''));
+        $('formMessage').textContent = '';
+        checkPotentialDuplicates();
+      });
+    });
+
+    // NEW FEATURE 2: data-driven counters, filters, search, and safe DOM-based table rendering.
+    function makeCell(row, value, header = false) {
+      const cell = document.createElement(header ? 'th' : 'td');
+      if (header) cell.scope = 'row';
+      cell.textContent = value;
+      row.append(cell);
+      return cell;
+    }
+    function renderTracker() {
+      for (const status of ['pending', 'review', 'approved', 'paid']) {
+        $(`${status}Count`).textContent = String(invoices.filter((item) => item.status === status).length);
+      }
+      const query = $('invoiceSearch').value.trim().toLowerCase();
+      const filter = $('statusFilter').value;
+      const found = invoices.filter((item) =>
+        (filter === 'all' || item.status === filter) &&
+        [item.number, item.supplier, item.paymentRef, STATUSES[item.status]].some((part) => String(part || '').toLowerCase().includes(query))
+      );
+      const tbody = $('invoiceTableBody');
+      tbody.replaceChildren();
+      for (const item of found) {
+        const row = document.createElement('tr');
+        makeCell(row, item.number, true);
+        makeCell(row, item.supplier);
+        makeCell(row, formatDate(item.received));
+        makeCell(row, currency(item.amount));
+        const statusCell = document.createElement('td');
+        const statusBadge = document.createElement('span');
+        statusBadge.className = `status ${item.status}`;
+        statusBadge.textContent = STATUSES[item.status];
+        statusCell.append(statusBadge);
+        row.append(statusCell);
+        makeCell(row, formatDate(item.updated));
+        const actionCell = document.createElement('td');
+        const actionButton = document.createElement('button');
+        actionButton.type = 'button';
+        actionButton.className = 'btn btn-outline-dark btn-sm';
+        actionButton.textContent = 'View / manage';
+        actionButton.dataset.invoiceId = item.id;
+        actionButton.setAttribute('aria-label', `View and manage invoice ${item.number} from ${item.supplier}`);
+        actionCell.append(actionButton);
+        row.append(actionCell);
+        tbody.append(row);
+      }
+      $('resultCount').textContent = `Showing ${found.length} of ${invoices.length} fictional invoices`;
+      $('emptyState').hidden = found.length !== 0;
+      if (selectedId) renderDetails(false);
+    }
+    $('invoiceSearch').addEventListener('input', renderTracker);
+    $('statusFilter').addEventListener('change', renderTracker);
+    $('invoiceTableBody').addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-invoice-id]');
+      if (!button) return;
+      selectedId = button.dataset.invoiceId;
+      $('actionMessage').textContent = '';
+      $('paymentReference').value = '';
+      $('reviewReason').value = '';
+      renderDetails(true);
+    });
+
+    function stageIndex(status) {
+      return status === 'pending' || status === 'review' ? 1 : status === 'approved' ? 2 : status === 'paid' ? 3 : -1;
+    }
+    const canAdvance = (item) => exactMatches(item.supplier, item.number, item.id).length === 0;
+    function actionButton(label, action, style, disabled = false) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `btn ${style}`;
+      button.textContent = label;
+      button.dataset.action = action;
+      button.disabled = disabled;
+      return button;
+    }
+    function renderDetails(moveFocus) {
+      const item = invoices.find((entry) => entry.id === selectedId);
+      if (!item) { $('invoiceDetails').hidden = true; selectedId = null; return; }
+      $('invoiceDetails').hidden = false;
+      $('detailsTitle').textContent = `Invoice ${item.number}`;
+      $('detailSupplier').textContent = item.supplier;
+      $('detailNumber').textContent = item.number;
+      $('detailAmount').textContent = currency(item.amount);
+      $('detailReceived').textContent = formatDate(item.received);
+      $('detailPaymentRef').textContent = item.paymentRef || 'Not recorded';
+      $('detailStatus').textContent = STATUSES[item.status];
+      const collision = exactMatches(item.supplier, item.number, item.id);
+      $('detailNote').textContent = (collision.length ?
+        `DUPLICATE HOLD: ${collision.length} other active entry/entries share this supplier and invoice number. Approval and payment recording are blocked. ` : '') +
+        (item.note || (item.status === 'pending' ? 'Awaiting Finance approval.' : 'No additional notes recorded.'));
+      const progress = stageIndex(item.status);
+      [...$('workflowSteps').children].forEach((step, i) => {
+        step.className = item.status === 'rejected' ? (i === 0 ? 'done' : '') :
+          item.status === 'review' && i === 1 ? 'hold' : i < progress ? 'done' : i === progress ? 'current' : '';
+      });
+      const actions = $('detailActions');
+      actions.replaceChildren();
+      $('paymentInputGroup').hidden = item.status !== 'approved';
+      $('reviewInputGroup').hidden = !['pending', 'approved'].includes(item.status);
+      if (item.status === 'pending') {
+        actions.append(actionButton('Approve (demo)', 'approve', 'btn-primary', !canAdvance(item)));
+        actions.append(actionButton('Flag for review', 'flag', 'btn-outline-secondary'));
+      } else if (item.status === 'review') {
+        actions.append(actionButton('Clear review → Pending', 'clear', 'btn-primary', !canAdvance(item)));
+        actions.append(actionButton('Reject as duplicate', 'reject', 'btn-outline-danger'));
+      } else if (item.status === 'approved') {
+        actions.append(actionButton('Record payment (demo)', 'pay', 'btn-primary', !canAdvance(item)));
+        actions.append(actionButton('Flag for review', 'flag', 'btn-outline-secondary'));
+      } else {
+        const message = document.createElement('p');
+        message.className = 'text-secondary mb-0';
+        message.textContent = item.status === 'paid' ? 'Payment recorded in demo. No further action allowed.' :
+          'Rejected duplicate. This record cannot proceed to approval or payment.';
+        actions.append(message);
+      }
+      if (moveFocus) {
+        $('invoiceDetails').scrollIntoView({ block: 'start', behavior: 'auto' });
+        $('invoiceDetails').focus();
+      }
+    }
+    function commitAction(item, newStatus, note, paymentRef = '') {
+      item.status = newStatus;
+      item.note = note;
+      item.paymentRef = paymentRef;
+      item.updated = dateToday();
+      saveDemoData();
+      renderTracker();
+      checkPotentialDuplicates();
+    }
+
+    // NEW FEATURE 2: explicit transitions rather than unrestricted status editing.
+    // The demo never executes payments. Real systems require authentication and server-side controls.
+    $('detailActions').addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-action]');
+      if (!button || button.disabled) return;
+      const item = invoices.find((entry) => entry.id === selectedId);
+      if (!item) return;
+      const action = button.dataset.action;
+      const message = (content, kind) => plainMessage($('actionMessage'), content, kind);
+      if (['approve', 'clear', 'pay'].includes(action) && !canAdvance(item)) {
+        message('Action blocked: this supplier and invoice number still have another active entry. Resolve the duplicate first.', 'error');
+        renderDetails(false);
+        return;
+      }
+      if (action === 'approve' && item.status === 'pending') {
+        commitAction(item, 'approved', 'Finance approval recorded in demo.');
+        message('Demo approval recorded. Invoice is now ready for payment recording.', 'success');
+      } else if (action === 'flag' && ['pending', 'approved'].includes(item.status)) {
+        const reason = $('reviewReason').value.trim();
+        if (reason.length < 5) {
+          message('Enter a review reason of at least 5 characters first.', 'error');
+          $('reviewReason').focus();
+          return;
+        }
+        commitAction(item, 'review', `Review hold: ${reason}`);
+        message('Invoice placed on review hold. It can no longer advance to payment.', 'success');
+      } else if (action === 'clear' && item.status === 'review') {
+        commitAction(item, 'pending', 'Review cleared in demo; returned to Finance approval queue.');
+        message('Review cleared. The invoice is pending approval again.', 'success');
+      } else if (action === 'reject' && item.status === 'review') {
+        if (!confirm(`Reject invoice ${item.number} as a duplicate in this fictional demo?`)) return;
+        commitAction(item, 'rejected', 'Rejected as duplicate in demo.');
+        message('Duplicate entry rejected. Other active invoice entries can be reviewed again.', 'success');
+      } else if (action === 'pay' && item.status === 'approved') {
+        const paymentRef = paymentField.value.trim();
+        if (!/^[A-Za-z0-9][A-Za-z0-9._/-]{3,49}$/.test(paymentRef)) {
+          message('Enter a payment reference of 4–50 allowed characters.', 'error');
+          paymentField.focus();
+          return;
+        }
+        if (invoices.some((other) => other.id !== item.id && other.paymentRef && normalized(other.paymentRef) === normalized(paymentRef))) {
+          message('Payment reference is already used by another demo invoice. Enter a unique reference.', 'error');
+          paymentField.focus();
+          return;
+        }
+        if (!confirm(`Record invoice ${item.number} as paid in the DEMO only? No money will be transferred.`)) return;
+        commitAction(item, 'paid', 'Payment manually recorded in demo (not an actual transaction).', paymentRef);
+        message('Payment marked as recorded in the demo. No actual transaction occurred.', 'success');
+      }
+    });
+
+    $('closeDetails').addEventListener('click', () => {
+      $('invoiceDetails').hidden = true;
+      selectedId = null;
+      $('invoiceSearch').focus();
+    });
+    $('resetDemo').addEventListener('click', () => {
+      if (!confirm('Reset the fictional demo? All changes and added invoices in this browser tab will be discarded.')) return;
+      invoices = cloneStarter();
+      selectedId = null;
+      $('invoiceDetails').hidden = true;
+      $('invoiceSearch').value = '';
+      $('statusFilter').value = 'all';
+      form.reset();
+      saveDemoData();
+      renderTracker();
+      // Reset itself updates the visible count; users retain focus on this button.
+    });
+
+    // Render the original four fictional invoices at startup, or session data if available.
+    renderTracker();
+    checkPotentialDuplicates();
+  </script>
+</body>
+</html>
