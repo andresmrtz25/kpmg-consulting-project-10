@@ -8,7 +8,7 @@ KPMG-Sponsored IS Consulting Challenge
 
 Our consulting engagement focuses on improving how Wasatch Outfitters Collective (WOC) evaluates capital investments and allocates financial resources across its store locations. We recommend a centralized Financial Information System (FIS) that integrates financial and operational data, standardizes investment evaluation, and gives managers access to consistent, location-specific decision support.
 
-Our work combines historical financial analysis, a mobile investment calculator, financial workflow prototypes, responsible AI testing, and technology sourcing analysis. Together, these deliverables establish a foundation for a practical, phased implementation rather than a production-ready integrated system.
+Our work combines historical financial analysis, a mobile investment calculator, financial workflow prototypes, responsible AI testing, and technology sourcing analysis. We bring these concepts together through a functional WOC financial decision-support prototype and a WOC-specific cybersecurity risk register. Together, these deliverables establish a foundation for a practical, phased implementation rather than a production-ready integrated system.
 
 ## Client and business problem
 
@@ -48,9 +48,20 @@ We recommend a centralized FIS with the following capabilities:
 
 Our proposed workflow is to consolidate and validate data, analyze historical performance, evaluate prospective investments, obtain Finance Director and management approval, and monitor actual results against approved assumptions. Forecasting, integration, authentication, and production approval controls remain proposed capabilities.
 
+## Supplemental final consulting deliverables
+
+We developed two additional WOC-specific deliverables during final project preparation in December 2026 to demonstrate how our semester work informs the proposed FIS.
+
+| Deliverable | Purpose and presentation connection |
+| --- | --- |
+| [WOC Financial Decision-Support Prototype](woc-financial-prototype/README.md) | AI-assisted web application integrating historical ROI benchmarks, standardized ROI, NPV and payback calculations, scenario analysis, input validation, and a simulated Finance review workflow. Includes development documentation and functional testing evidence. Supports Slide 10 (B6). |
+| [WOC Cybersecurity Risk Register](woc-risk-governance/WOC_Cybersecurity_Risk_Register.md) | Applies Lab 9 cybersecurity and incident-response principles to our proposed FIS. Assesses four principal risks by likelihood, impact, business consequences, recommended controls, and proposed risk ownership. Supports Slide 9 (B5). |
+
+The prototype demonstrates selected financial and workflow capabilities using historical benchmarks and illustrative investment assumptions. It does not connect to live financial systems or enforce production-level approval permissions. The risk register is a preliminary assessment of proposed system risks, not evidence of actual WOC incidents or implemented controls.
+
 ## Repository navigation
 
-The five required lab folders contain our original deliverables and supporting documentation. Select a lab to access its artifacts, methodology, results, and limitations.
+The five required lab folders contain our original deliverables and supporting documentation. Select a lab to access its artifacts, methodology, results, and limitations. Our supplemental consulting deliverables are linked separately above.
 
 | Lab and original Canvas submission | Artifacts and contribution to our recommendation |
 | --- | --- |
@@ -77,6 +88,19 @@ We favor a hybrid sourcing strategy: retain ownership of financial data, busines
 
 ## Governance and limitations
 
+Our [cybersecurity risk register](woc-risk-governance/WOC_Cybersecurity_Risk_Register.md) identifies four principal risks associated with the proposed FIS:
+
+| Risk | Preliminary likelihood | Impact | Recommended controls |
+| --- | --- | --- | --- |
+| Unauthorized access | High | High | Role-based access, multifactor authentication, immediate access revocation, and periodic access reviews. |
+| Financial data integrity | High | High | Input validation, source reconciliation, separation of submission and approval, and audit trails. |
+| Ransomware and system disruption | Medium | High | Protected automated backups, tested recovery procedures, and incident response planning. |
+| Third-party and AI data exposure | Medium | High | Vendor assessments, restricted access, confidentiality requirements, and approved AI tools and data-sharing policies. |
+
+We recommend prioritizing unauthorized access and financial data integrity before piloting the FIS, with minimum safeguards for all four risks before introducing live financial data. Our ratings are preliminary qualitative judgments before implementation of the proposed controls, not measured probabilities. Risk owners, control effectiveness, costs, and residual risk require validation with WOC leadership.
+
+Additional limitations and considerations:
+
 - Our Lab 3 calculator uses a simplified revenue-versus-acquisition-cost formula; comprehensive capital budgeting requires operating costs, useful life, cash flows, and the time value of money.
 - Our web and AI prototypes demonstrate selected capabilities under limited conditions. They do not establish production reliability, security, integration, or measured operational savings.
 - We recommend independent numerical validation, documented data quality checks, role-based access, appropriate security controls, and human review before financial decisions are made.
@@ -92,6 +116,6 @@ We favor a hybrid sourcing strategy: retain ownership of financial data, busines
 
 ## Documentation and provenance
 
-We preserve our original semester deliverables and identify their original Canvas submission dates in the corresponding lab documentation. We organized and expanded the repository documentation during final project preparation. Supplemental testing and revised instructions are labeled separately from our original submissions. Submission dates identify our original coursework and do not represent GitHub commit dates.
+We preserve our original semester deliverables and identify their original Canvas submission dates in the corresponding lab documentation. We organized and expanded the repository documentation during final project preparation. Supplemental testing, revised instructions, our WOC financial decision-support prototype, and our WOC cybersecurity risk register are labeled separately from our original submissions. The risk register applies the lessons of Lab 9, which examined a simulated incident at Harborview Home & Garden; it is not an original Lab 9 submission. Submission dates identify our original coursework and do not represent GitHub commit dates.
 
 We developed this repository as part of our academic consulting engagement. WOC is a fictional client, and our recommendations and prototypes do not represent an official KPMG, Patagonia, or Decathlon implementation.
