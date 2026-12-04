@@ -23,10 +23,13 @@ We used Tableau to visualize average ROI by asset type and location, initial cos
 
 | Artifact | Description |
 | --- | --- |
+| [Packaged Tableau workbook](Part2_WOC_Dashboard%20%28Packaged%20Workbook%29.twbx) | Our original Tableau workbook containing the financial visualizations and consolidated dashboard. |
 | [Executive dashboard](dashboard.png) | Consolidated view of the three financial visualizations. |
 | [Average ROI by asset type and location](roi-by-asset-and-location.png) | Compares average investment returns across assets and stores. |
 | [Initial cost vs. net profit](initial-cost-vs-net-profit.png) | Examines the relationship between acquisition cost and investment profitability. |
 | [Revenue vs. maintenance cost by location](revenue-vs-maintenance-by-location.png) | Compares location-level revenue and maintenance expenses. |
+
+To explore our original analysis, download the packaged `.twbx` workbook and open it in Tableau Desktop or Tableau Reader. The static images above provide a convenient preview directly in GitHub.
 
 ## Key findings
 
@@ -49,4 +52,4 @@ The dashboard establishes the analytical foundation for our proposed Financial I
 
 ## Repository documentation
 
-We originally submitted Lab 2 through Canvas on September 13, 2026, at 11:42 a.m. We organized the original Tableau visualizations and added this documentation during final repository preparation. We verified the numerical findings against the course-provided CSV. The dataset is not included pending confirmation that public redistribution is permitted.
+We originally submitted Lab 2 through Canvas on September 13, 2026, at 11:42 a.m. We organized the original Tableau visualizations and added this documentation during final repository preparation. We verified the numerical findings against the course-provided CSV. We include our original packaged Tableau workbook alongside the visualizations. The source CSV is not provided as a separate repository file; the packaged workbook may contain embedded source data.
